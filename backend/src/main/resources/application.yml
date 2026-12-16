@@ -1,0 +1,50 @@
+server:
+  port: 8082
+  address: 127.0.0.1
+spring:
+  jackson:
+    parser:
+      strict-duplicate-detection: true
+  session:
+    timeout: 15m
+    redis:
+      namespace: secureauth:sessions
+  application:
+    name: secureauth
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${POSTGRES_PORT:15432}/secureauth?currentSchema=secureauth,public
+    username: secureauth
+    password: ${POSTGRES_PASSWORD}
+  flyway:
+    default-schema: public
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${REDIS_PORT:6380}
+      timeout: 2s
+      repositories:
+        enabled: false
+management:
+  endpoint:
+    health:
+      show-details: never
+secureauth:
+  challenge-ttl: ${CHALLENGE_TTL:120s}
+  risk:
+    large-amount-minor: 500000
+    failure-threshold: 3
+    elevated: 40
+    high: 70
+    elevated-seconds: 60
+  limits:
+    window-seconds: 60
+    login: 12
+    registration: 8
+    challenges: 20
+    transactions: 12

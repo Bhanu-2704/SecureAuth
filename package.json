@@ -1,0 +1,22 @@
+{
+  "name": "secureauth-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "vite build frontend",
+    "start": "node --env-file=.env demo-bank/server.js",
+    "test": "node --test tests/ledger.test.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "lucide-react": "0.575.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "vite": "7.3.1"
+  }
+}

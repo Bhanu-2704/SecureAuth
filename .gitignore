@@ -1,0 +1,31 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Java
+target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Node.js
+node_modules/
+dist/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+
+# Logs
+*.log
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.jks
